@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VimoZeep</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Аудио элемент для фоновой музыки -->
+    <audio id="background-music" loop>
+        <source src="music/background.mp3" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио элемент.
+    </audio>
+
+    <div id="game-container">
+        <!-- Главное меню -->
+        <div id="main-menu" class="screen active">
+            <div class="stars" id="stars"></div>
+            <h1 class="game-title">VimoZeep</h1>
+            <div class="menu-buttons">
+                <button class="menu-button" id="play-button">Играть</button>
+                <button class="menu-button" id="achievements-button">Достижения</button>
+                <button class="menu-button" id="settings-button">Настройки</button>
+                <button class="menu-button" id="exit-button">Выйти из игры</button>
+            </div>
+        </div>
+
+        <!-- Экран выбора мира -->
+        <div id="worlds-screen" class="screen">
+            <button class="back-button" id="worlds-back-button">Назад</button>
+            <div class="stars" id="stars-worlds"></div>
+            <h2 class="worlds-title">Миры</h2>
+            <div class="worlds-container">
+                <div class="worlds-header">
+                    <h3>Ваши миры</h3>
+                    <button class="create-world-btn" id="create-world-btn">+</button>
+                </div>
+                <div class="worlds-list" id="worlds-list">
+                    <!-- Миры будут добавляться динамически -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно создания мира -->
+        <div id="create-world-modal" class="modal">
+            <div class="modal-content">
+                <h3 class="modal-title">Создать мир</h3>
+                <input type="text" class="modal-input" id="world-name-input" placeholder="Название мира" maxlength="20">
+                <div class="modal-buttons">
+                    <button class="modal-button cancel" id="cancel-create-world">Отмена</button>
+                    <button class="modal-button confirm" id="confirm-create-world">Создать</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран достижений -->
+        <div id="achievements-screen" class="screen">
+            <button class="back-button" id="achievements-back-button">Назад</button>
+            <div class="stars" id="stars-achievements"></div>
+            <h2 class="achievements-title">Достижения</h2>
+            <div class="achievements-container">
+                <div class="achievements-list" id="achievements-list">
+                    <!-- Достижения будут добавляться динамически -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран настроек -->
+        <div id="settings-screen" class="screen">
+            <button class="back-button" id="settings-back-button">Назад</button>
+            <div class="stars" id="stars-settings"></div>
+            <h2 class="settings-title">Настройки</h2>
+            <div class="settings-container">
+                <div class="setting-item">
+                    <span class="setting-name">Музыка</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" class="toggle-checkbox" id="music-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Игровой экран -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <button class="game-menu-button" id="game-menu-button">☰</button>
+                <div class="world-info">
+                    <h3 id="current-world-name">Мир 1</h3>
+                    <p id="play-time">Время: 0:00</p>
+                </div>
+            </div>
+            <div class="game-canvas-container">
+                <canvas id="game-canvas"></canvas>
+                
+                <!-- Внутриигровое меню -->
+                <div id="ingame-menu">
+                    <div class="ingame-menu-content">
+                        <h3 class="ingame-menu-title">Меню игры</h3>
+                        <div class="ingame-menu-buttons">
+                            <button class="ingame-menu-button" id="resume-button">Продолжить</button>
+                            <button class="ingame-menu-button" id="ingame-settings-button">Настройки</button>
+                            <button class="ingame-menu-button" id="save-game-button">Сохранить игру</button>
+                            <button class="ingame-menu-button" id="load-game-button">Загрузить игру</button>
+                            <button class="ingame-menu-button" id="exit-to-menu-button">Выйти в меню</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно сохранения игры -->
+        <div id="save-game-modal" class="modal">
+            <div class="modal-content">
+                <h3 class="modal-title">Сохранить игру</h3>
+                <input type="text" class="modal-input" id="save-name-input" placeholder="Название сохранения" maxlength="20">
+                <div class="modal-buttons">
+                    <button class="modal-button cancel" id="cancel-save-game">Отмена</button>
+                    <button class="modal-button confirm" id="confirm-save-game">Сохранить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран загрузки сохранений -->
+        <div id="load-game-screen" class="screen">
+            <button class="back-button" id="load-game-back-button">Назад</button>
+            <div class="stars" id="stars-load"></div>
+            <h2 class="saves-title">Загрузить игру</h2>
+            <div class="saves-container">
+                <div class="saves-list" id="saves-list">
+                    <!-- Сохранения будут добавляться динамически -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
